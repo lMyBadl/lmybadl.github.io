@@ -9,12 +9,67 @@ title: Leadership & Experience | Yuan Dong
       <h1 id="experience-title">Beyond the bench</h1>
     </div>
   </div>
-  <article class="experience-card">
-    <h2>CWRUbotix</h2>
-    <p class="experience-role">Public Relations &amp; Outreach</p>
-    <p>
-      Contributing to the team's outreach and communications. Specific event,
-      mentoring, and membership impact details can be added when verified.
-    </p>
-  </article>
+  <div class="experience-list">
+    {% assign experiences = site.experiences %}
+    {% for experience in experiences %}
+    <article class="experience-card">
+      <button class="experience-card-open" type="button" aria-label="Open experience: {{ experience.title | escape }}" aria-haspopup="dialog" aria-controls="experience-dialog-{{ forloop.index }}"></button>
+      <div class="experience-card-main">
+        <header class="experience-card-header">
+          <h2>{{ experience.title | escape }}</h2>
+          <p class="experience-role">{{ experience.role | escape }}</p>
+        </header>
+        <div class="experience-body">
+          <p>{{ experience.summary | default: experience.role | escape }}</p>
+        </div>
+        {% if experience.tags and experience.tags.size > 0 %}
+        <div class="experience-tags" aria-label="Experience skills">
+          {% for tag in experience.tags %}
+          <span class="experience-tag">{{ tag | escape }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <p class="experience-open-hint" aria-hidden="true">Open experience details <span>↗</span></p>
+      </div>
+      <div class="experience-card-meta">
+        <p class="date-range">{{ experience.date_range | default: "MMM YYYY - MMM YYYY" | escape }}</p>
+      </div>
+      <dialog class="project-dialog experience-dialog" id="experience-dialog-{{ forloop.index }}" aria-labelledby="experience-dialog-title-{{ forloop.index }}">
+        <div class="project-dialog-scroll">
+          <header class="project-dialog-header">
+            <div class="project-dialog-topbar">
+              <button class="project-dialog-close" type="button" aria-label="Close experience details">
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <p class="eyebrow">Experience details</p>
+            </div>
+            <h2 id="experience-dialog-title-{{ forloop.index }}">{{ experience.title | escape }}</h2>
+            <p class="experience-role">{{ experience.role | escape }}</p>
+            <p class="date-range">{{ experience.date_range | default: "MMM YYYY - MMM YYYY" | escape }}</p>
+          </header>
+          <div class="project-dialog-body experience-dialog-body">
+            <div class="experience-dialog-copy experience-body">
+              {{ experience.content }}
+            </div>
+            {% if experience.image %}
+            <figure class="project-dialog-feature experience-dialog-feature">
+              <img src="{{ experience.image | relative_url }}" alt="{{ experience.image_alt | default: 'Experience photo' | escape }}">
+              {% if experience.image_caption %}
+              <figcaption>{{ experience.image_caption | escape }}</figcaption>
+              {% endif %}
+            </figure>
+            {% else %}
+            <figure class="project-dialog-feature experience-dialog-feature">
+              <div class="project-image-placeholder" role="img" aria-label="Photo placeholder for {{ experience.title | escape }}">Experience photo coming soon</div>
+              <figcaption>Add an `image` path and `image_alt` to this experience entry when a photo is ready.</figcaption>
+            </figure>
+            {% endif %}
+          </div>
+        </div>
+      </dialog>
+    </article>
+    {% else %}
+    <p>No experience entries have been added yet.</p>
+    {% endfor %}
+  </div>
 </section>

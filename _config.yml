@@ -1,6 +1,16 @@
 title: Yuan Dong | Portfolio
 description: Portfolio, projects, and professional experience of Yuan Dong.
-theme: just-the-docs
 
 url: https://www.yuanbdong.com
 baseurl: ""
+
+collections:
+  experiences:
+    output: false
+    sort_by: order
+  projects:
+    output: false
+    sort_by: order
+
+exclude:
+  - deletion/
