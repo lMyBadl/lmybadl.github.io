@@ -1,4 +1,4 @@
-# Yuan B. Dong — Portfolio
+# Yuan Dong — Portfolio
 
 This repository contains the Jekyll site for [www.yuanbdong.com](https://www.yuanbdong.com), published with GitHub Pages.
 
