@@ -10,6 +10,9 @@
 - Added an accessible, responsive mobile navigation toggle with Escape-to-close behavior.
 - Reworked the shared stylesheet to use a dark, high-contrast palette and added styles for the new sections and case-study outlines.
 - Updated the contact page to provide direct LinkedIn and GitHub links.
+- Added visible, selectable LinkedIn and GitHub URLs beside their contact buttons.
+- Moved Leadership / Experience to its own page and updated the site navigation to link to it directly.
+- Repositioned the mobile menu control at the right edge of the header and replaced the text button with a compact, screen-reader-labeled menu icon.
 
 ## Not completed / information needed
 
@@ -33,4 +36,5 @@
 
 - `bundle exec jekyll build` could not run because the `bundle` command is not installed/available in this environment.
 - Static source checks passed: all four content pages have one primary heading and any local fragment links resolve; the layout contains the responsive toggle and Escape-close logic.
+- Follow-up checks passed: the new experience page has one primary heading, the header links to it directly, both contact URLs are visible alongside their buttons, and the mobile menu control is positioned at the right edge.
 - `git diff --check` passed.
