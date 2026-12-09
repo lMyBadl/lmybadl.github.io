@@ -1,6 +1,7 @@
 ---
 layout: portfolio
-title: Leadership & Experience | Yuan Dong
+title: Leadership & Experience
+description: Yuan Dong's leadership and lab experience in avionics, research lab hardware, robotics outreach, and rocketry.
 ---
 <section class="section experience-section" aria-labelledby="experience-title">
   <div class="section-heading">
@@ -12,8 +13,12 @@ title: Leadership & Experience | Yuan Dong
   <div class="experience-list">
     {% assign experiences = site.experiences %}
     {% for experience in experiences %}
-    <article class="experience-card">
+    {% assign has_details = true %}
+    {% if experience.details == false %}{% assign has_details = false %}{% endif %}
+    <article class="experience-card{% unless has_details %} experience-card--static{% endunless %}">
+      {% if has_details %}
       <button class="experience-card-open" type="button" aria-label="Open experience: {{ experience.title | escape }}" aria-haspopup="dialog" aria-controls="experience-dialog-{{ forloop.index }}"></button>
+      {% endif %}
       <div class="experience-card-main">
         <header class="experience-card-header">
           <h2>{{ experience.title | escape }}</h2>
@@ -29,11 +34,16 @@ title: Leadership & Experience | Yuan Dong
           {% endfor %}
         </div>
         {% endif %}
+        {% if has_details %}
         <p class="experience-open-hint" aria-hidden="true">Open experience details <span>↗</span></p>
+        {% endif %}
       </div>
+      {% if experience.date_range %}
       <div class="experience-card-meta">
-        <p class="date-range">{{ experience.date_range | default: "MMM YYYY - MMM YYYY" | escape }}</p>
+        <p class="date-range">{{ experience.date_range | escape }}</p>
       </div>
+      {% endif %}
+      {% if has_details %}
       <dialog class="project-dialog experience-dialog" id="experience-dialog-{{ forloop.index }}" aria-labelledby="experience-dialog-title-{{ forloop.index }}">
         <div class="project-dialog-scroll">
           <header class="project-dialog-header">
@@ -45,28 +55,24 @@ title: Leadership & Experience | Yuan Dong
             </div>
             <h2 id="experience-dialog-title-{{ forloop.index }}">{{ experience.title | escape }}</h2>
             <p class="experience-role">{{ experience.role | escape }}</p>
-            <p class="date-range">{{ experience.date_range | default: "MMM YYYY - MMM YYYY" | escape }}</p>
+            {% if experience.date_range %}<p class="date-range">{{ experience.date_range | escape }}</p>{% endif %}
           </header>
-          <div class="project-dialog-body experience-dialog-body">
+          <div class="project-dialog-body experience-dialog-body{% unless experience.image %} experience-dialog-body--text{% endunless %}">
             <div class="experience-dialog-copy experience-body">
               {{ experience.content }}
             </div>
             {% if experience.image %}
             <figure class="project-dialog-feature experience-dialog-feature">
-              <img src="{{ experience.image | relative_url }}" alt="{{ experience.image_alt | default: 'Experience photo' | escape }}">
+              <img src="{{ experience.image | relative_url }}" loading="lazy" decoding="async" alt="{{ experience.image_alt | default: 'Experience photo' | escape }}">
               {% if experience.image_caption %}
               <figcaption>{{ experience.image_caption | escape }}</figcaption>
               {% endif %}
-            </figure>
-            {% else %}
-            <figure class="project-dialog-feature experience-dialog-feature">
-              <div class="project-image-placeholder" role="img" aria-label="Photo placeholder for {{ experience.title | escape }}">Experience photo coming soon</div>
-              <figcaption>Add an `image` path and `image_alt` to this experience entry when a photo is ready.</figcaption>
             </figure>
             {% endif %}
           </div>
         </div>
       </dialog>
+      {% endif %}
     </article>
     {% else %}
     <p>No experience entries have been added yet.</p>

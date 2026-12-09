@@ -1,0 +1,110 @@
+---
+order: 0
+title: UV light MOSFET driver
+summary: A discrete 3.3 V to 12 V gate driver that lets a Raspberry Pi 5 dim 0.5 A UV LED strips for insect experiments in the SENSE Lab. Designed, simulated in LTspice, built, and debugged on the bench.
+date_range: Nov 2026 – Present
+main_topic: Analog Design
+tags:
+  - MOSFET
+  - Gate Driver
+  - LTspice
+  - Oscilloscope
+  - Raspberry Pi
+image: /assets/images/projects/uv-mosfet-driver/final-board.jpg
+image_alt: Soldered 20 by 80 millimeter perfboard with BJTs, resistors, and an IRFZ44N MOSFET, wired to a reel of glowing UV LED strip.
+image_caption: Final perfboard build driving a 12 V UV LED strip. It is now used in lab experiments.
+photos:
+  - image: /assets/images/projects/uv-mosfet-driver/prototype-iterations.jpg
+    alt: Two breadboard prototypes side by side with the final soldered perfboard driver.
+    caption: Two breadboard iterations, then the soldered perfboard.
+  - image: /assets/images/projects/uv-mosfet-driver/breadboard.jpg
+    alt: Overhead view of the breadboard prototype with small TO-92 transistors, resistors, and an IRFZ44N MOSFET.
+    caption: Breadboard prototype with two level-shift stages, totem-pole output, and IRFZ44N.
+  - image: /assets/images/projects/uv-mosfet-driver/large-ringing.jpg
+    alt: Oscilloscope trace at 5 volts per division showing tall voltage spikes and ringing at each MOSFET turn-off.
+    caption: Drain voltage before the fix. Load inductance produces turn-off spikes near 35 V.
+  - image: /assets/images/projects/uv-mosfet-driver/dampened-ringing.jpg
+    alt: Oscilloscope trace at 5 volts per division showing much smaller turn-off spikes.
+    caption: Drain voltage with a 1N5819 Schottky flyback diode added. The peaks drop to about 15 V.
+  - image: /assets/images/projects/uv-mosfet-driver/correct-waveform.jpg
+    alt: Oscilloscope trace of the MOSFET drain showing a clean square wave at 100 kilohertz with sharp rising and falling edges.
+    caption: Drain voltage with clean switching edges at a 100 kHz test frequency.
+  - image: /assets/images/projects/uv-mosfet-driver/correct-setup.jpg
+    alt: Lab bench with a Hantek oscilloscope, breadboard driver, lit UV LED strips, and a KORAD bench supply reading 12 volts.
+    caption: Bench setup with the oscilloscope's built-in generator driving the input and a 12 V bench supply.
+  - image: /assets/images/projects/uv-mosfet-driver/correct-setup-2.jpg
+    alt: Wider view of the same lab bench setup with the UV strips lit and the scope showing a square wave.
+    caption: Wider view of the bench setup.
+  - image: /assets/images/projects/uv-mosfet-driver/final-board-2.jpg
+    alt: Angled view of the finished perfboard driver next to reels of UV LED strip.
+    caption: The finished board from another angle.
+---
+<p class="project-detail-intro">
+  The lab's UV light strips run on 12 V and are not addressable, so they cannot be
+  dimmed the way the lab's NeoPixel strips are. The lighting is controlled by
+  Raspberry Pi 5s with 3.3 V GPIO, which cannot drive an IRFZ44N gate directly:
+  the MOSFET needs about 10 V on its gate to switch fully. I designed, simulated,
+  built, and debugged a driver to bridge the two. It is part of the light-emulation
+  side of Yash Sondhi's
+  <a href="https://yashsondhi.github.io/diel-light-pi/" target="_blank" rel="noopener noreferrer">diel-light-pi</a>
+  project in the SENSE Lab.
+</p>
+<dl class="case-study">
+  <div>
+    <dt>Problem &amp; constraints</dt>
+    <dd>
+      Drive a 12 V, roughly 0.5 A (about 6 W) UV strip of 100 LEDs from a 3.3 V PWM pin.
+      The lights must stay off whenever the Pi is off or its pin is low, and the
+      dimming frequency has to sit far above what fast-flying insects can perceive
+      (thought to be up to roughly 250 Hz).
+    </dd>
+  </div>
+  <div>
+    <dt>Architecture &amp; design decisions</dt>
+    <dd>
+      Two inverting NPN stages (C1815) shift the 3.3 V logic up to the 12 V rail. Using
+      two stages keeps the overall logic non-inverting, so a low or floating input
+      leaves the lights off. A totem-pole output (C1815 high side, A1015 low side)
+      actively sources and sinks gate current, so both edges are fast. A 10 Ω series
+      gate resistor sets the switching speed, and a 10 kΩ gate pulldown gives a
+      passive off state behind the active pull-down. I chose discrete BJTs over a
+      logic-level MOSFET or a gate driver IC because the parts were on hand and I
+      wanted to learn a fully analog design.
+    </dd>
+  </div>
+  <div>
+    <dt>Simulation</dt>
+    <dd>
+      This was my first time using LTspice. The first model used a resistor-only load,
+      so it could not show the drain ringing I later saw on the bench. Adding a series
+      inductance to the load reproduced spikes of about 33 V at turn-off, close to the
+      35 V measured, which confirmed that the ringing came from load inductance. The
+      next step is to match the ring frequency between scope and simulation to pin
+      down the actual inductance.
+    </dd>
+  </div>
+  <div>
+    <dt>Validation &amp; debugging</dt>
+    <dd>
+      The first build did not work. Probing it transistor by transistor turned up a
+      failed C1815. Next, the falling edges were slow and curved: the A1015 PNP had its
+      emitter and collector swapped in my schematic, so it was running in reverse-active
+      mode with low gain. The simulation had the same fault, which I only saw once I
+      plotted the gate node instead of the output. The drain also showed spikes near
+      35 V (the IRFZ44N is rated for 55 V). A 1N5819 Schottky flyback diode placed
+      within about 1 cm of the MOSFET cut the peaks to about 15 V. I tested the driver
+      from a signal generator up to 500 kHz to find its limits, far above the PWM
+      frequency it runs at in the lab. Conduction loss is only about 4 mW at 0.5 A, and
+      the MOSFET stays cool.
+    </dd>
+  </div>
+  <div>
+    <dt>Lessons</dt>
+    <dd>
+      A simulation only checks what is drawn, so probe the node that matters, not just
+      the output. The remaining 15 V peak (versus an ideal clamp near 12.5 V) most likely
+      comes from lead inductance in the diode and the MOSFET package, which I have not yet
+      separated by measurement.
+    </dd>
+  </div>
+</dl>

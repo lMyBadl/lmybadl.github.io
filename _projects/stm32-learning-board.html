@@ -1,0 +1,78 @@
+---
+order: 2
+title: CWRUbotix STM32F401 learning board
+summary: A club learning board that lets CWRUbotix members practice bare-metal C over SPI and I2C, with requirements taken from next year's MATE ROV competition float. 11-sheet Altium schematic drawn; 4-layer layout about half routed.
+date_range: Sep 2026 – Present
+main_topic: PCB Design
+tags:
+  - STM32
+  - Altium
+  - 4-Layer PCB
+  - Oscillator Design
+  - USB-C
+image: /assets/images/projects/CWRUbotix-stm32-learning-board/in-progress-3d-view.png
+image_alt: Altium 3D view of a green PCB with an STM32 in an LQFP-64 package at the center, a USB-C connector on the left edge, a crystal, and two rows of 20-pin headers.
+image_caption: Altium 3D view of the layout in progress, about 50% routed.
+---
+<p class="project-detail-intro">
+  A non-mission-critical board for CWRUbotix members to learn on, based on the
+  requirements of a float for next year's MATE ROV competition. I drew the 11-sheet
+  hierarchical schematic in Altium, with the calculation behind each circuit written
+  next to it on the sheet, and I am now routing the 4-layer board.
+</p>
+<p>
+  <a class="project-link" href="{{ '/assets/images/projects/CWRUbotix-stm32-learning-board/stm32-learning-board-schematic.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">View the full schematic (PDF) <span aria-hidden="true">↗</span></a>
+</p>
+<dl class="case-study">
+  <div>
+    <dt>Requirements</dt>
+    <dd>
+      STM32F401RCT7 microcontroller, data stored in MCU flash, one SPI bus, one I2C bus
+      with two devices so members learn to switch between ICs, USB-C programming, and an
+      RTC for accurately timestamped logging. Sensors: a BMI323 IMU on SPI and a BMP581
+      barometer and VEML3235 light sensor on I2C.
+    </dd>
+  </div>
+  <div>
+    <dt>Crystal oscillators</dt>
+    <dd>
+      I checked both crystals against the MCU's critical transconductance limit using
+      ST's AN2867 method and worst-case datasheet ESR. The 32.768 kHz RTC crystal comes
+      in at 0.46 µA/V against a 0.56 µA/V limit on the default low-power drive setting,
+      with about 3× margin available in high-drive mode. The 8 MHz crystal comes in at
+      0.51 mA/V against a 1 mA/V limit. Every calculated external drive resistor pushed
+      the 8 MHz design over the limit, so I placed a 0 Ω footprint to tune it on the
+      bench instead.
+    </dd>
+  </div>
+  <div>
+    <dt>Power</dt>
+    <dd>
+      Separate analog and digital 3.3 V rails from two LDOs chosen on dropout, output
+      noise, and PSRR: a low-noise part for the sensors and a cheaper one for digital
+      logic. The light sensor gets an additional RC supply filter, and the I2C pull-ups
+      go to the digital rail to keep bus noise off the analog supply. A CR2032 keeps the
+      RTC running (about 3 years at the 10 µA maximum draw). An op-amp drives a warning
+      LED if the analog LDO's power-good signal drops, because the power-good pin alone
+      cannot sink enough current for a bright LED.
+    </dd>
+  </div>
+  <div>
+    <dt>USB-C, debug &amp; buttons</dt>
+    <dd>
+      USB-C sink with 5.1 kΩ CC pull-downs, current-limited CC sense lines into the ADC,
+      a TVS diode and ESD protection on the data lines, and VBUS sensing through a divider
+      sized from the ADC's input impedance limit. Debug is through a 6-pin SWD header and
+      an STDC14 connector with a virtual COM port. The BOOT0 and reset buttons are
+      debounced with RC filters (2.2 ms and 5.1 ms) followed by a Schmitt trigger, and two
+      20-pin headers break out the spare I/O, UARTs, and extra SPI and I2C buses.
+    </dd>
+  </div>
+  <div>
+    <dt>Layout</dt>
+    <dd>
+      4-layer stackup: signal and power on the outer layers, with two inner ground planes.
+      Routing is about halfway done.
+    </dd>
+  </div>
+</dl>

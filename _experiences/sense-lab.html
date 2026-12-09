@@ -1,0 +1,49 @@
+---
+order: 2
+title: SENSE Lab, CWRU
+role: Lab Assistant
+date_range: Mar 2026 – Present
+summary: Building Raspberry Pi hardware and software for insect activity and light experiments in a 15-person interdisciplinary lab, including the pLAM monitoring platform and its documentation.
+tags:
+  - Raspberry Pi
+  - Python
+  - Linux
+  - Documentation
+  - Sensors
+---
+<p>
+  I work on pLAM (portable locomotion activity monitor), an open-source Raspberry Pi
+  system for recording insect activity, originally developed by my professor's group
+  (Sondhi et al., 2022). My work extends it with new code, documentation, and lab
+  hardware.
+</p>
+<ul>
+  <li>
+    <strong>Light emulation:</strong> wrote a Python controller that drives NeoPixel
+    strips through a day and night cycle with gradual twilight ramps. Spreading brightness
+    across the strip, with a random subset of pixels one level higher, gives 12,750
+    brightness steps on a 50-pixel strip instead of 255.
+  </li>
+  <li>
+    <strong>Light sensing:</strong> built an auto-ranging driver for a TSL2591 sensor that
+    steps through 16 gain and integration settings to avoid saturation, with dark-offset
+    calibration and CSV logging of measured light next to the commanded level.
+  </li>
+  <li>
+    <strong>Monitoring software:</strong> revamped the pLAM setup GUI in Tkinter with input
+    validation, automatic trial numbering, and a check that blocks launching with unsaved
+    or missing configuration files. Deployed 10+ monitoring units, configured from the
+    Linux command line.
+  </li>
+  <li>
+    <strong>Documentation:</strong> wrote and built the 16-page
+    <a href="https://yashsondhi.github.io/diel-light-pi/" target="_blank" rel="noopener noreferrer">pLAM documentation site</a>
+    covering hardware, Raspberry Pi setup, software installation, and remote access, revised
+    from user feedback, and led a hands-on workshop on the system for 3 labs.
+  </li>
+  <li>
+    <strong>Lab hardware:</strong> designed the UV light MOSFET driver now used in lab
+    experiments (see Projects), sourced $3,500+ in lab electronics and equipment as the
+    lead technical contact, and specified and built 4 desktop workstations for the lab.
+  </li>
+</ul>

@@ -12,3 +12,8 @@ gem "base64", ">= 0.2.0"
 gem "bigdecimal", ">= 3.1"
 gem "observer", ">= 0.1.2"
 gem "ostruct", ">= 0.6.3"
+
+group :jekyll_plugins do
+  gem "jekyll-seo-tag", "~> 2.8"
+  gem "jekyll-sitemap", "~> 1.4"
+end

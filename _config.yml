@@ -1,8 +1,39 @@
-title: Yuan Dong | Portfolio
-description: Portfolio, projects, and professional experience of Yuan Dong.
+# Page titles render as "<page title> | Yuan Dong"; the home page as "Yuan Dong | <tagline>"
+title: Yuan Dong
+tagline: Electrical Engineering
+description: Electrical Engineering student at Case Western Reserve University working on PCB design, mixed-signal circuits, and embedded systems.
+author: Yuan Dong
+lang: en_US
 
 url: https://www.yuanbdong.com
 baseurl: ""
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Profile links: change them here only. Pages use site.social.github / site.social.linkedin;
+# jekyll-seo-tag reads name and links (the same URLs via YAML aliases).
+social:
+  name: Yuan Dong
+  github: &github https://github.com/lMyBadl
+  linkedin: &linkedin https://www.linkedin.com/in/yuan-b-dong/
+  links:
+    - *github
+    - *linkedin
+
+# Preview image for shared links (pages only, so project entries without an image stay imageless)
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/images/projects/uv-mosfet-driver/final-board.jpg
+  # Keep images and PDFs out of sitemap.xml
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
 
 collections:
   experiences:
@@ -13,4 +44,7 @@ collections:
     sort_by: order
 
 exclude:
-  - deletion/
+  - README.md
+  - CLAUDE.md
+  - LICENSE
+  - assets/images/projects/MOSFET-Driver/

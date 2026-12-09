@@ -1,0 +1,34 @@
+---
+order: 3
+title: Online multiplayer card game
+summary: A multiplayer card game server in Python using TCP sockets and a thread per client, running several 4-player games at once with real-time turn updates. An older project I haven't revisited in a while.
+date_range: Jan 2025 – Jun 2025
+main_topic: Software
+tags:
+  - Python
+  - TCP Sockets
+  - Multithreading
+  - Older Project
+---
+<p class="project-detail-intro">
+  This is an older software project from early 2025. I haven't worked on it since,
+  so it reflects where my programming was at the time.
+</p>
+<dl class="case-study">
+  <div>
+    <dt>What it does</dt>
+    <dd>
+      A client-server card game in Python (1,000+ lines). The server uses TCP sockets
+      with a thread per client and runs multiple 4-player games at the same time,
+      pushing turn updates to every player in real time.
+    </dd>
+  </div>
+  <div>
+    <dt>Reliability work</dt>
+    <dd>
+      Added socket timeouts, disconnect handling, and structured error responses, which
+      cut down on games dropping when a player lost connection and made problems faster
+      to debug.
+    </dd>
+  </div>
+</dl>

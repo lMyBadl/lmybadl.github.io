@@ -1,6 +1,7 @@
 ---
 layout: portfolio
-title: Projects | Yuan Dong
+title: Projects
+description: Hardware projects by Yuan Dong, covering PCB design, analog circuits, and embedded systems, with design notes and bench results.
 ---
 <section class="section" aria-labelledby="projects-title">
   <div class="section-heading">
@@ -11,25 +12,27 @@ title: Projects | Yuan Dong
   </div>
   <div class="project-filters" role="group" aria-label="Filter projects by main topic">
     <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
+    {% assign topics = site.projects | map: "main_topic" | compact | uniq %}
+    {% for topic in topics %}
+    <button class="project-filter" type="button" data-project-filter="{{ topic | slugify }}" aria-pressed="false">{{ topic | escape }}</button>
+    {% endfor %}
   </div>
   <div class="project-grid">
     {% assign projects = site.projects %}
     {% for project in projects %}
-    <article class="project-card" data-project-main-topic="{{ project.main_topic | slugify }}" data-project-main-topic-label="{{ project.main_topic | escape }}">
+    <article class="project-card" data-project-main-topic="{{ project.main_topic | slugify }}">
       <button class="project-card-open" type="button" aria-label="Open project: {{ project.title | escape }}" aria-haspopup="dialog" aria-controls="project-dialog-{{ forloop.index }}"></button>
+      {% if project.image %}
       <figure class="project-image-frame">
-        {% if project.image %}
         <img class="project-image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: 'Project illustration' | escape }}">
-        {% else %}
-        <div class="project-image-placeholder" role="img" aria-label="Project image not provided">Project image coming soon</div>
-        {% endif %}
         {% if project.image_caption %}
         <figcaption>{{ project.image_caption | escape }}</figcaption>
         {% endif %}
       </figure>
+      {% endif %}
       <div class="project-card-body">
         <h2>{{ project.title | escape }}</h2>
-        <p class="date-range">Date range: {{ project.date_range | default: "MMM YYYY - MMM YYYY" | escape }}</p>
+        {% if project.date_range %}<p class="date-range">{{ project.date_range | escape }}</p>{% endif %}
         <p class="project-summary">{{ project.summary | escape }}</p>
         <div class="project-tags" aria-label="Project tags">
           {% for tag in project.tags %}
@@ -48,27 +51,25 @@ title: Projects | Yuan Dong
               <p class="eyebrow">Project case study</p>
             </div>
             <h2 id="project-dialog-title-{{ forloop.index }}">{{ project.title | escape }}</h2>
-            <p class="date-range">Date range: {{ project.date_range | default: "MMM YYYY - MMM YYYY" | escape }}</p>
+            {% if project.date_range %}<p class="date-range">{{ project.date_range | escape }}</p>{% endif %}
             <p class="project-dialog-summary">{{ project.summary | escape }}</p>
           </header>
           <div class="project-dialog-body">
+            {% if project.image %}
             <figure class="project-dialog-feature">
-              {% if project.image %}
-              <img src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: 'Project illustration' | escape }}">
-              {% else %}
-              <div class="project-image-placeholder" role="img" aria-label="Project image not provided">Project image coming soon</div>
-              {% endif %}
+              <img src="{{ project.image | relative_url }}" loading="lazy" decoding="async" alt="{{ project.image_alt | default: 'Project illustration' | escape }}">
               {% if project.image_caption %}
               <figcaption>{{ project.image_caption | escape }}</figcaption>
               {% endif %}
             </figure>
+            {% endif %}
             {% if project.photos and project.photos.size > 0 %}
             <section class="project-gallery" aria-labelledby="project-gallery-title-{{ forloop.index }}">
               <h3 id="project-gallery-title-{{ forloop.index }}">More photos</h3>
               <div class="project-gallery-grid">
                 {% for photo in project.photos %}
                 <figure>
-                  <img src="{{ photo.image | relative_url }}" alt="{{ photo.alt | default: 'Additional project photo' | escape }}">
+                  <img src="{{ photo.image | relative_url }}" loading="lazy" decoding="async" alt="{{ photo.alt | default: 'Additional project photo' | escape }}">
                   {% if photo.caption %}
                   <figcaption>{{ photo.caption | escape }}</figcaption>
                   {% endif %}
