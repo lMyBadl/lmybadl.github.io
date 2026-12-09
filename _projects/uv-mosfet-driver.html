@@ -81,6 +81,26 @@ photos:
       35 V measured, which confirmed that the ringing came from load inductance. The
       next step is to match the ring frequency between scope and simulation to pin
       down the actual inductance.
+      <div class="case-figures">
+        <figure>
+          <a href="{{ '/assets/images/projects/uv-mosfet-driver/full-schematic-LTspice.jpg' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ '/assets/images/projects/uv-mosfet-driver/full-schematic-LTspice.jpg' | relative_url }}" loading="lazy" decoding="async" alt="LTspice schematic of the driver. A 3.3 V pulse source feeds two NPN level-shift stages, then an NPN and PNP totem pole that drives the IRFZ44N gate through a 10 ohm resistor, with a 10 kilohm gate pulldown, a 30 microhenry and 100 ohm load, and a 1N5819 diode.">
+          </a>
+          <figcaption>LTspice schematic. Two NPN level-shift stages feed the NPN/PNP totem pole and the IRFZ44N. The load is modeled as 30 µH in series with 100 Ω, with the 1N5819 flyback diode across it.</figcaption>
+        </figure>
+        <figure>
+          <a href="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-reversed-pnp.png' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-reversed-pnp.png' | relative_url }}" loading="lazy" decoding="async" alt="Simulated gate voltage in red and 3.3 volt input in green. After each input falling edge the gate drops slowly from 11 volts, stalls near 4 volts, then decays toward zero over tens of microseconds.">
+          </a>
+          <figcaption>PNP reversed: after the input (green) goes low, the gate (red) falls slowly and stalls near 4 V.</figcaption>
+        </figure>
+        <figure>
+          <a href="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-fixed.png' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-fixed.png' | relative_url }}" loading="lazy" decoding="async" alt="Simulated gate voltage in red and 3.3 volt input in green. After each input falling edge the gate drops almost instantly from 11 volts to below 1 volt.">
+          </a>
+          <figcaption>PNP corrected: the gate drops from 11 V to below 1 V almost as soon as the input goes low.</figcaption>
+        </figure>
+      </div>
     </dd>
   </div>
   <div>

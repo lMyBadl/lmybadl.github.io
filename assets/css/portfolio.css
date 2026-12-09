@@ -711,6 +711,31 @@ h3 {
   margin: 0;
 }
 
+/* Diagrams and plots inside a case-study section: full width, never cropped */
+.case-study .case-figures {
+  border-top: 0;
+  display: grid;
+  gap: 16px;
+  padding: 16px 0 0;
+}
+
+.case-figures figure {
+  margin: 0;
+}
+
+.case-figures img {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: block;
+  width: 100%;
+}
+
+.case-figures figcaption {
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
 .project-link {
   color: var(--accent);
   font-size: 0.88rem;
