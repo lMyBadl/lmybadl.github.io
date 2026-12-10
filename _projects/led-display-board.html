@@ -1,67 +1,86 @@
 ---
-order: 1
+featured: true
+relevance: 4
 title: LED display board
 summary: A self-directed, 4-layer interactive display board built around an STM32F411 and an ESP32-S3, with a 288-pixel LED matrix and onboard motion, light, pressure, and GNSS sensing. Funded with a $1,016 Sears think[box] Student Project Fund award.
-date_range: Aug 2026 – Present
+start: 2026-08
+end: present
 main_topic: PCB Design
 tags:
   - STM32
   - ESP32-S3
   - 4-Layer PCB
-  - Altium
+  - KiCad
   - RF Layout
 ---
 <p class="project-detail-intro">
-  A personal hardware project to learn STM32 development and multi-layer PCB layout,
-  owned end to end, from component selection through firmware. The board is currently
-  in design; the first revision is the bring-up board, not the final one.
+  This is a personal project to learn STM32 development and multi-layer PCB layout, and
+  I own it end to end, from picking components through writing firmware. It's in design
+  right now, and the first revision is meant as a bring-up board, not the final one.
 </p>
 <dl class="case-study">
   <div>
     <dt>Goal</dt>
     <dd>
-      A custom 4-layer, dual-processor board that drives real-time, gravity-reactive
-      particle simulations and environmental telemetry on a 288-pixel LED matrix (16 × 18,
-      driven by two IS31FL3731 Charlieplex drivers), alongside a 5 × 5 addressable RGB
-      array, an LCD, and a 7-segment display.
+      <p>
+        I'm building a custom 4-layer board with two processors that runs real-time,
+        gravity-reactive particle simulations and shows environmental telemetry on a
+        288-pixel LED matrix. The matrix is 16 × 18 and driven by two IS31FL3731
+        Charlieplex drivers. Alongside it there's a 5 × 5 addressable RGB array, an LCD,
+        and a 7-segment display.
+      </p>
     </dd>
   </div>
   <div>
     <dt>Component selection</dt>
     <dd>
-      An STM32F411 microcontroller with an ESP32-S3 wireless co-processor, a BMI323 IMU,
-      a BMP581 barometer, a u-blox MAX-M10M GNSS receiver, an NFC tag, and flash and
-      EEPROM storage. Both a VEML3235 and a TSL2585 light sensor are on the board so the
-      two can be compared. I chose the VEML3235 over the VEML6030 because the board will
-      mostly be used indoors and does not need the wider lux range.
+      <p>
+        An STM32F411 runs the board, with an ESP32-S3 as a wireless co-processor. For
+        sensing there's a BMI323 IMU, a BMP581 barometer, and a u-blox MAX-M10M GNSS
+        receiver, plus an NFC tag and flash and EEPROM storage.
+      </p>
+      <p>
+        I put both a VEML3235 and a TSL2585 light sensor on the board so I can compare the
+        two. I picked the VEML3235 over the VEML6030 because the board will mostly be used
+        indoors and doesn't need the wider lux range.
+      </p>
     </dd>
   </div>
   <div>
     <dt>Interface planning</dt>
     <dd>
-      Each part is matched to its data needs: the IMU on SPI for the speed and size of
-      its data, the light sensors and barometer on I2C, and GNSS on UART. The sensor
-      schematics are drawn in Altium and shared with the CWRUbotix STM32 learning board,
-      so one design effort covers both boards.
+      <p>
+        Each part sits on the bus that fits its data. The IMU goes on SPI because of how
+        fast and how much data it produces, the light sensors and barometer share I2C, and
+        the GNSS receiver talks over UART. I'm drawing the whole design in KiCad.
+      </p>
     </dd>
   </div>
   <div>
     <dt>Design challenges</dt>
     <dd>
-      50 Ω grounded coplanar waveguide routing and matching for the 1.575 GHz GNSS and
-      13.56 MHz NFC antennas; multi-domain power with a 3 A synchronous buck converter,
-      low-noise 3.3 V and 1.8 V LDOs, and ferrite bead isolation; 90 Ω USB differential
-      pairs; and hand assembly of 0.5 mm pitch leadless sensor packages using the
-      stencil printer and reflow oven at think[box].
+      <p>
+        The RF side needs 50 Ω grounded coplanar waveguide routing and matching for the
+        1.575 GHz GNSS antenna and the 13.56 MHz NFC antenna. Power is split across
+        multiple domains, with a 3 A synchronous buck converter, low-noise 3.3 V and 1.8 V
+        LDOs, and ferrite bead isolation. The USB lines are 90 Ω differential pairs.
+      </p>
+      <p>
+        I'll also be hand-assembling 0.5 mm pitch leadless sensor packages, using the
+        stencil printer and reflow oven at think[box].
+      </p>
     </dd>
   </div>
   <div>
     <dt>Plan &amp; funding</dt>
     <dd>
-      I wrote a funding proposal with a 23-week, 3-phase timeline and a bill of materials
-      for the Sears think[box] Student Project Fund at CWRU, and was awarded $1,016. The
-      plan runs from breadboard bring-up and Rev A layout, through firmware drivers and
-      Rev A errata, to a Rev B board, enclosure, and final characterization in May 2027.
+      <p>
+        I wrote a funding proposal for the Sears think[box] Student Project Fund at CWRU,
+        with a 23-week, 3-phase timeline and a bill of materials, and was awarded $1,016.
+        The plan runs from breadboard bring-up and the Rev A layout, through firmware
+        drivers and Rev A errata, to a Rev B board, an enclosure, and final
+        characterization in May 2027.
+      </p>
     </dd>
   </div>
 </dl>

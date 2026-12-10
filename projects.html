@@ -10,29 +10,39 @@ description: Hardware projects by Yuan Dong, covering PCB design, analog circuit
       <h1 id="projects-title">Projects</h1>
     </div>
   </div>
-  <div class="project-filters" role="group" aria-label="Filter projects by main topic">
-    <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true">All projects</button>
-    {% assign topics = site.projects | map: "main_topic" | compact | uniq %}
-    {% for topic in topics %}
-    <button class="project-filter" type="button" data-project-filter="{{ topic | slugify }}" aria-pressed="false">{{ topic | escape }}</button>
-    {% endfor %}
+  {% include sort-projects.html %}
+  <div class="project-toolbar">
+    <div class="project-filters" role="group" aria-label="Filter projects by main topic">
+      <button class="project-filter" type="button" data-project-filter="all" aria-pressed="true">All</button>
+      {% assign topics = projects_sorted | map: "main_topic" | compact | uniq %}
+      {% for topic in topics %}
+      <button class="project-filter" type="button" data-project-filter="{{ topic | slugify }}" aria-pressed="false">{{ topic | escape }}</button>
+      {% endfor %}
+    </div>
+    <label class="project-sort" hidden>
+      <span class="spec-label">Sort by</span>
+      {% assign default_sort = site.project_sort | default: "newest" %}
+      {% assign sort_options = "relevance,newest,oldest" | split: "," %}
+      <select class="project-sort-select">
+        {% for sort in sort_options %}
+        <option value="{{ sort }}"{% if sort == default_sort %} selected{% endif %}>{{ sort | capitalize }}</option>
+        {% endfor %}
+      </select>
+    </label>
   </div>
   <div class="project-grid">
-    {% assign projects = site.projects %}
-    {% for project in projects %}
-    <article class="project-card" data-project-main-topic="{{ project.main_topic | slugify }}">
-      <button class="project-card-open" type="button" aria-label="Open project: {{ project.title | escape }}" aria-haspopup="dialog" aria-controls="project-dialog-{{ forloop.index }}"></button>
-      {% if project.image %}
-      <figure class="project-image-frame">
-        <img class="project-image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: 'Project illustration' | escape }}">
-        {% if project.image_caption %}
-        <figcaption>{{ project.image_caption | escape }}</figcaption>
-        {% endif %}
-      </figure>
-      {% endif %}
+    {% for project in projects_sorted %}
+    {% include project-accent.html project=project %}
+    {% capture project_dates %}{% include date-range.html item=project %}{% endcapture %}
+    <article class="project-card accent-{{ pn_accent }}" data-project-main-topic="{{ project.main_topic | slugify }}" data-start="{{ project.start }}" data-relevance="{{ project.relevance | default: 3 }}" data-number="{{ pn_number }}">
+      <a class="project-card-open" href="{{ '/projects.html' | relative_url }}#{{ project.slug }}" data-open-dialog="{{ project.slug }}" aria-label="Open project: {{ project.title | escape }}" aria-haspopup="dialog"></a>
       <div class="project-card-body">
+        {% if project.main_topic %}<p class="project-index spec-label">{{ project.main_topic | escape }}</p>{% endif %}
         <h2>{{ project.title | escape }}</h2>
-        {% if project.date_range %}<p class="date-range">{{ project.date_range | escape }}</p>{% endif %}
+        {% if project_dates != "" %}<p class="date-range">{{ project_dates | escape }}</p>{% endif %}
+        {% if project.image %}
+        <img class="project-image" src="{{ project.image | relative_url }}" alt="{{ project.image_alt | default: 'Project illustration' | escape }}" loading="lazy" decoding="async">
+        {% endif %}
         <p class="project-summary">{{ project.summary | escape }}</p>
         <div class="project-tags" aria-label="Project tags">
           {% for tag in project.tags %}
@@ -41,52 +51,12 @@ description: Hardware projects by Yuan Dong, covering PCB design, analog circuit
         </div>
         <p class="project-open-hint" aria-hidden="true">Open case study <span>↗</span></p>
       </div>
-      <dialog class="project-dialog" id="project-dialog-{{ forloop.index }}" aria-labelledby="project-dialog-title-{{ forloop.index }}">
-        <div class="project-dialog-scroll">
-          <header class="project-dialog-header">
-            <div class="project-dialog-topbar">
-              <button class="project-dialog-close" type="button" aria-label="Close project details">
-                <span aria-hidden="true">&times;</span>
-              </button>
-              <p class="eyebrow">Project case study</p>
-            </div>
-            <h2 id="project-dialog-title-{{ forloop.index }}">{{ project.title | escape }}</h2>
-            {% if project.date_range %}<p class="date-range">{{ project.date_range | escape }}</p>{% endif %}
-            <p class="project-dialog-summary">{{ project.summary | escape }}</p>
-          </header>
-          <div class="project-dialog-body">
-            {% if project.image %}
-            <figure class="project-dialog-feature">
-              <img src="{{ project.image | relative_url }}" loading="lazy" decoding="async" alt="{{ project.image_alt | default: 'Project illustration' | escape }}">
-              {% if project.image_caption %}
-              <figcaption>{{ project.image_caption | escape }}</figcaption>
-              {% endif %}
-            </figure>
-            {% endif %}
-            {% if project.photos and project.photos.size > 0 %}
-            <section class="project-gallery" aria-labelledby="project-gallery-title-{{ forloop.index }}">
-              <h3 id="project-gallery-title-{{ forloop.index }}">More photos</h3>
-              <div class="project-gallery-grid">
-                {% for photo in project.photos %}
-                <figure>
-                  <img src="{{ photo.image | relative_url }}" loading="lazy" decoding="async" alt="{{ photo.alt | default: 'Additional project photo' | escape }}">
-                  {% if photo.caption %}
-                  <figcaption>{{ photo.caption | escape }}</figcaption>
-                  {% endif %}
-                </figure>
-                {% endfor %}
-              </div>
-            </section>
-            {% endif %}
-            <div class="project-content">
-            {{ project.content }}
-            </div>
-          </div>
-        </div>
-      </dialog>
     </article>
     {% else %}
     <p>No projects have been added yet.</p>
     {% endfor %}
   </div>
+  {% for project in projects_sorted %}
+  {% include project-dialog.html project=project %}
+  {% endfor %}
 </section>

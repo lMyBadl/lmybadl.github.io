@@ -1,0 +1,11 @@
+{%- comment -%}
+  A photo placed inside a project or experience write-up, next to the text it belongs to.
+    {% include figure.html src="/assets/images/..." alt="..." caption="..." align="right" %}
+  align: "right" or "left" floats it beside the text on wide screens (stacked on phones);
+  leave it out for full width. Put several in <div class="figure-row"> to set them side by side.
+  Clicking the photo opens it full screen.
+{%- endcomment -%}
+<figure class="inline-figure{% if include.align %} inline-figure--{{ include.align }}{% endif %}">
+  <a href="{{ include.src | relative_url }}"><img src="{{ include.src | relative_url }}" loading="lazy" decoding="async" alt="{{ include.alt | escape }}"></a>
+  {% if include.caption %}<figcaption>{{ include.caption | escape }}</figcaption>{% endif %}
+</figure>

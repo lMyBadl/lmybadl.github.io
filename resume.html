@@ -6,65 +6,85 @@ description: Resume of Yuan Dong, Electrical Engineering student at Case Western
 <section class="section resume-section" aria-labelledby="resume-title">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">Experience</p>
+      <p class="eyebrow">Spec sheet</p>
       <h1 id="resume-title">Resume</h1>
     </div>
   </div>
-  <div class="resume-content resume-document">
-    <h2>Yuan Dong</h2>
-    <p class="resume-specialty">Electrical Engineering · Case Western Reserve University</p>
+  {% comment %} A spec sheet: section label on the left, entries on the right, dates right-aligned. {% endcomment %}
+  <div class="resume-sheet">
+    <header class="resume-header">
+      <div>
+        <h2>Yuan Dong</h2>
+        <p class="resume-specialty">Electrical Engineering · Case Western Reserve University</p>
+      </div>
+      {% if site.resume_pdf and site.resume_pdf != "" %}
+      <a class="button-link" href="{{ site.resume_pdf }}" target="_blank" rel="noopener noreferrer">Download PDF <span aria-hidden="true">↓</span></a>
+      {% endif %}
+    </header>
 
-    <section aria-labelledby="education-title">
-      <h3 id="education-title">Education</h3>
-      <p class="resume-entry">
-        <strong>Case Western Reserve University</strong>, Cleveland, OH
-        <span class="date-range">Expected May 2029</span>
-      </p>
-      <ul>
-        <li>B.S. in Electrical Engineering; Minors in Physics, Mathematics, and Systems &amp; Control</li>
-        <li>GPA 4.0 / 4.0 · Dean's High Honors every term</li>
-        <li>Tau Beta Pi Engineering Honor Society (accepted, induction pending)</li>
-        <li>
-          Relevant coursework: Circuits and Instruments, Logic Design and Computer Organization,
-          Embedded Systems (Fall 2026), Electricity and Magnetism, Modern Physics, Differential
-          Equations, Linear Algebra, Probability
-        </li>
-        <li>CodePath Technical Interview Prep (TIP102), Summer 2026: data structures and algorithms in Python</li>
-      </ul>
+    <section class="resume-block" aria-labelledby="education-title">
+      <h3 class="resume-block-title spec-label" id="education-title">Education</h3>
+      <div class="resume-block-body">
+        <div class="resume-row">
+          <p><strong>Case Western Reserve University</strong>, Cleveland, OH</p>
+          <span class="resume-date">Expected May 2029</span>
+        </div>
+        <ul class="resume-list">
+          <li>Bachelor of Science in Electrical Engineering; Dean’s High Honors</li>
+          <li>Cumulative GPA 4.0 / 4.0</li>
+        </ul>
+      </div>
     </section>
 
-    <section aria-labelledby="resume-experience-title">
-      <h3 id="resume-experience-title">Experience &amp; leadership</h3>
-      <ul class="resume-roles">
-        <li><strong>Secretary &amp; Avionics Lead</strong>, Case Liquid Propulsion Team <span class="date-range">Jan 2026 – Present</span></li>
-        <li><strong>Lab Assistant</strong>, SENSE Lab, CWRU <span class="date-range">Mar 2026 – Present</span></li>
-        <li><strong>Public Relations &amp; Outreach Executive</strong>, CWRUbotix <span class="date-range">May 2026 – Present</span></li>
-        <li><strong>Measurements Subteam</strong>, Case Rocket Team <span class="date-range">Aug 2025 – Oct 2026</span></li>
-      </ul>
-      <a class="text-link" href="{{ '/experience.html' | relative_url }}">Details on the Experience page <span aria-hidden="true">→</span></a>
+    <section class="resume-block" aria-labelledby="resume-experience-title">
+      <h3 class="resume-block-title spec-label" id="resume-experience-title">Experience &amp; leadership</h3>
+      <div class="resume-block-body">
+        <div class="resume-row">
+          <p><strong>Secretary &amp; Avionics Lead</strong>, Case Liquid Propulsion Team</p>
+          <span class="resume-date">Jan 2026 – Present</span>
+        </div>
+        <div class="resume-row">
+          <p><strong>Lab Assistant</strong>, SENSE Lab, CWRU</p>
+          <span class="resume-date">Mar 2026 – Present</span>
+        </div>
+        <div class="resume-row">
+          <p><strong>Public Relations &amp; Outreach Executive</strong>, CWRUbotix</p>
+          <span class="resume-date">May 2026 – Present</span>
+        </div>
+        <div class="resume-row">
+          <p><strong>Measurements Subteam</strong>, Case Rocket Team</p>
+          <span class="resume-date">Aug 2025 – Oct 2026</span>
+        </div>
+        <a class="text-link" href="{{ '/experience.html' | relative_url }}">Details on the Experience page <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <section aria-labelledby="resume-projects-title">
-      <h3 id="resume-projects-title">Projects</h3>
-      <ul class="resume-roles">
-        {% for project in site.projects %}
-        <li><strong>{{ project.title | escape }}</strong> <span class="date-range">{{ project.date_range | escape }}</span></li>
+    <section class="resume-block" aria-labelledby="resume-projects-title">
+      <h3 class="resume-block-title spec-label" id="resume-projects-title">Projects</h3>
+      <div class="resume-block-body">
+        {% include sort-projects.html %}
+        {% for project in projects_newest %}
+        <div class="resume-row">
+          <p><strong>{{ project.title | escape }}</strong></p>
+          <span class="resume-date">{% include date-range.html item=project %}</span>
+        </div>
         {% endfor %}
-      </ul>
-      <a class="text-link" href="{{ '/projects.html' | relative_url }}">Case studies on the Projects page <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="{{ '/projects.html' | relative_url }}">Case studies on the Projects page <span aria-hidden="true">→</span></a>
+      </div>
     </section>
 
-    <section aria-labelledby="resume-skills-title">
-      <h3 id="resume-skills-title">Skills</h3>
-      <ul>
-        <li><strong>EDA &amp; hardware:</strong> Altium Designer, KiCad, LTspice, schematic capture, datasheet analysis, soldering, oscilloscopes, multimeters, signal generators</li>
-        <li><strong>Embedded &amp; interfaces:</strong> STM32, Teensy 4.1, Raspberry Pi, SPI, I2C, UART, Ethernet</li>
-        <li><strong>Software:</strong> Python, C (Embedded Systems coursework), Java, SOLIDWORKS, LaTeX, Linux, Git</li>
-      </ul>
+    <section class="resume-block" aria-labelledby="resume-skills-title">
+      <h3 class="resume-block-title spec-label" id="resume-skills-title">Skills</h3>
+      <dl class="resume-block-body resume-skills">
+        <div><dt>EDA &amp; lab</dt><dd>Altium, KiCad, schematic capture, soldering, oscilloscopes, digital multimeters, signal generators</dd></div>
+        <div><dt>Embedded &amp; software</dt><dd>STM32, Teensy 4.1, Raspberry Pi, I2C, Python, C, Linux, Git, SOLIDWORKS</dd></div>
+        <div><dt>Coursework</dt><dd>Circuits and Instrumentation, Logic Design and Computer Organization, Embedded Systems Design and Lab (in progress)</dd></div>
+        <div><dt>Planned</dt><dd>Electronic Circuits, Computer Architecture, Computer Design (FPGAs), Semiconductor Electronic Devices</dd></div>
+      </dl>
     </section>
 
-    <a class="text-link" href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer">
-      View my profile on LinkedIn <span aria-hidden="true">↗</span>
-    </a>
+    <p class="resume-footer">
+      <a class="text-link" href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer">View my profile on LinkedIn <span aria-hidden="true">↗</span></a>
+    </p>
   </div>
 </section>

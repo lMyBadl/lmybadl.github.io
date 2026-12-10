@@ -10,23 +10,30 @@ description: Yuan Dong's leadership and lab experience in avionics, research lab
       <h1 id="experience-title">Beyond the bench</h1>
     </div>
   </div>
-  <div class="experience-list">
-    {% assign experiences = site.experiences %}
-    {% for experience in experiences %}
+  {% comment %} Order comes from each experience's order: (see _config.yml). Colors cycle by that order. {% endcomment %}
+  <ol class="timeline">
+    {% for experience in site.experiences %}
     {% assign has_details = true %}
     {% if experience.details == false %}{% assign has_details = false %}{% endif %}
-    <article class="experience-card{% unless has_details %} experience-card--static{% endunless %}">
+    {% assign accent = forloop.index0 | modulo: 3 | plus: 1 %}
+    {% capture experience_dates %}{% include date-range.html item=experience %}{% endcapture %}
+    <li class="timeline-item accent-{{ accent }}{% unless has_details %} timeline-item--static{% endunless %}">
       {% if has_details %}
-      <button class="experience-card-open" type="button" aria-label="Open experience: {{ experience.title | escape }}" aria-haspopup="dialog" aria-controls="experience-dialog-{{ forloop.index }}"></button>
+      <a class="experience-card-open" href="{{ '/experience.html' | relative_url }}#{{ experience.slug }}" data-open-dialog="{{ experience.slug }}" aria-label="Open experience: {{ experience.title | escape }}" aria-haspopup="dialog"></a>
       {% endif %}
-      <div class="experience-card-main">
-        <header class="experience-card-header">
-          <h2>{{ experience.title | escape }}</h2>
-          <p class="experience-role">{{ experience.role | escape }}</p>
-        </header>
-        <div class="experience-body">
-          <p>{{ experience.summary | default: experience.role | escape }}</p>
-        </div>
+      <p class="timeline-date">{{ experience_dates | escape }}</p>
+      <div class="timeline-body">
+        <h2>{{ experience.title | escape }}</h2>
+        <p class="experience-role">{{ experience.role | escape }}</p>
+        {% if experience.highlights and experience.highlights.size > 0 %}
+        <ul class="experience-highlights">
+          {% for highlight in experience.highlights %}
+          <li>{{ highlight | escape }}</li>
+          {% endfor %}
+        </ul>
+        {% elsif experience.summary %}
+        <p class="experience-summary">{{ experience.summary | escape }}</p>
+        {% endif %}
         {% if experience.tags and experience.tags.size > 0 %}
         <div class="experience-tags" aria-label="Experience skills">
           {% for tag in experience.tags %}
@@ -35,47 +42,18 @@ description: Yuan Dong's leadership and lab experience in avionics, research lab
         </div>
         {% endif %}
         {% if has_details %}
-        <p class="experience-open-hint" aria-hidden="true">Open experience details <span>↗</span></p>
+        <p class="experience-open-hint" aria-hidden="true">Read more <span>↗</span></p>
         {% endif %}
       </div>
-      {% if experience.date_range %}
-      <div class="experience-card-meta">
-        <p class="date-range">{{ experience.date_range | escape }}</p>
-      </div>
-      {% endif %}
-      {% if has_details %}
-      <dialog class="project-dialog experience-dialog" id="experience-dialog-{{ forloop.index }}" aria-labelledby="experience-dialog-title-{{ forloop.index }}">
-        <div class="project-dialog-scroll">
-          <header class="project-dialog-header">
-            <div class="project-dialog-topbar">
-              <button class="project-dialog-close" type="button" aria-label="Close experience details">
-                <span aria-hidden="true">&times;</span>
-              </button>
-              <p class="eyebrow">Experience details</p>
-            </div>
-            <h2 id="experience-dialog-title-{{ forloop.index }}">{{ experience.title | escape }}</h2>
-            <p class="experience-role">{{ experience.role | escape }}</p>
-            {% if experience.date_range %}<p class="date-range">{{ experience.date_range | escape }}</p>{% endif %}
-          </header>
-          <div class="project-dialog-body experience-dialog-body{% unless experience.image %} experience-dialog-body--text{% endunless %}">
-            <div class="experience-dialog-copy experience-body">
-              {{ experience.content }}
-            </div>
-            {% if experience.image %}
-            <figure class="project-dialog-feature experience-dialog-feature">
-              <img src="{{ experience.image | relative_url }}" loading="lazy" decoding="async" alt="{{ experience.image_alt | default: 'Experience photo' | escape }}">
-              {% if experience.image_caption %}
-              <figcaption>{{ experience.image_caption | escape }}</figcaption>
-              {% endif %}
-            </figure>
-            {% endif %}
-          </div>
-        </div>
-      </dialog>
-      {% endif %}
-    </article>
+    </li>
     {% else %}
-    <p>No experience entries have been added yet.</p>
+    <li>No experience entries have been added yet.</li>
     {% endfor %}
-  </div>
+  </ol>
+  {% for experience in site.experiences %}
+  {% unless experience.details == false %}
+  {% assign accent = forloop.index0 | modulo: 3 | plus: 1 %}
+  {% include experience-dialog.html experience=experience accent=accent %}
+  {% endunless %}
+  {% endfor %}
 </section>

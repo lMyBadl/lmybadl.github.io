@@ -1,0 +1,59 @@
+{%- comment -%}
+  One project's case-study dialog. Used by projects.html (every project) and index.html
+  (featured projects, so they open in place). Pass project=<collection document>.
+  The id "project-<slug>" and data-slug drive deep links (#<slug>) in site.js.
+  The accent class comes from _includes/project-accent.html (by start date), so a
+  project keeps the same color on every page.
+{%- endcomment -%}
+{%- assign dlg_project = include.project -%}
+{%- include project-accent.html project=dlg_project -%}
+{%- capture dlg_dates -%}{%- include date-range.html item=dlg_project -%}{%- endcapture -%}
+<dialog class="project-dialog accent-{{ pn_accent }}" id="project-{{ dlg_project.slug }}" data-slug="{{ dlg_project.slug }}" aria-labelledby="project-{{ dlg_project.slug }}-title">
+  <div class="project-dialog-scroll">
+    <header class="project-dialog-header">
+      <div class="project-dialog-topbar">
+        <button class="project-dialog-close" type="button" aria-label="Close project details">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <p class="eyebrow">Case study{% if dlg_project.main_topic %} · {{ dlg_project.main_topic | escape }}{% endif %}</p>
+      </div>
+      <h2 id="project-{{ dlg_project.slug }}-title">{{ dlg_project.title | escape }}</h2>
+    </header>
+    <div class="project-dialog-body">
+      <div class="project-dialog-intro">
+        <p class="project-dialog-summary">{{ dlg_project.summary | escape }}</p>
+        <dl class="spec-strip">
+          {% if dlg_project.main_topic %}<div><dt class="spec-label">Topic</dt><dd>{{ dlg_project.main_topic | escape }}</dd></div>{% endif %}
+          {% if dlg_dates != "" %}<div><dt class="spec-label">Dates</dt><dd>{{ dlg_dates | escape }}</dd></div>{% endif %}
+          {% if dlg_project.tags and dlg_project.tags.size > 0 %}<div class="spec-strip-wide"><dt class="spec-label">Tags</dt><dd>{{ dlg_project.tags | join: " · " | escape }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      {% if dlg_project.image %}
+      <figure class="project-dialog-feature">
+        <a href="{{ dlg_project.image | relative_url }}"><img src="{{ dlg_project.image | relative_url }}" loading="lazy" decoding="async" alt="{{ dlg_project.image_alt | default: 'Project illustration' | escape }}"></a>
+        {% if dlg_project.image_caption %}
+        <figcaption>{{ dlg_project.image_caption | escape }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endif %}
+      <div class="project-content">
+      {{ dlg_project.content }}
+      </div>
+      {% if dlg_project.photos and dlg_project.photos.size > 0 %}
+      <section class="project-gallery" aria-labelledby="project-{{ dlg_project.slug }}-gallery">
+        <h3 id="project-{{ dlg_project.slug }}-gallery">More photos</h3>
+        <div class="project-gallery-grid">
+          {% for dlg_photo in dlg_project.photos %}
+          <figure>
+            <a href="{{ dlg_photo.image | relative_url }}"><img src="{{ dlg_photo.image | relative_url }}" loading="lazy" decoding="async" alt="{{ dlg_photo.alt | default: 'Additional project photo' | escape }}"></a>
+            {% if dlg_photo.caption %}
+            <figcaption>{{ dlg_photo.caption | escape }}</figcaption>
+            {% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,41 @@
+{%- comment -%}
+  One experience's long-form dialog, laid out like a project case study.
+  Pass experience=<collection document> and accent=1|2|3 (its color).
+  The id "experience-<slug>" and data-slug drive deep links (#<slug>) in site.js.
+{%- endcomment -%}
+{%- assign xd = include.experience -%}
+{%- capture xd_dates -%}{%- include date-range.html item=xd -%}{%- endcapture -%}
+<dialog class="project-dialog experience-dialog accent-{{ include.accent }}" id="experience-{{ xd.slug }}" data-slug="{{ xd.slug }}" aria-labelledby="experience-{{ xd.slug }}-title">
+  <div class="project-dialog-scroll">
+    <header class="project-dialog-header">
+      <div class="project-dialog-topbar">
+        <button class="project-dialog-close" type="button" aria-label="Close experience details">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <p class="eyebrow">Experience</p>
+      </div>
+      <h2 id="experience-{{ xd.slug }}-title">{{ xd.title | escape }}</h2>
+    </header>
+    <div class="project-dialog-body">
+      <div class="project-dialog-intro">
+        {% if xd.summary %}<p class="project-dialog-summary">{{ xd.summary | escape }}</p>{% endif %}
+        <dl class="spec-strip">
+          {% if xd.role %}<div><dt class="spec-label">Role</dt><dd>{{ xd.role | escape }}</dd></div>{% endif %}
+          {% if xd_dates != "" %}<div><dt class="spec-label">Dates</dt><dd>{{ xd_dates | escape }}</dd></div>{% endif %}
+          {% if xd.tags and xd.tags.size > 0 %}<div class="spec-strip-wide"><dt class="spec-label">Tags</dt><dd>{{ xd.tags | join: " · " | escape }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      {% if xd.image %}
+      <figure class="project-dialog-feature">
+        <a href="{{ xd.image | relative_url }}"><img src="{{ xd.image | relative_url }}" loading="lazy" decoding="async" alt="{{ xd.image_alt | default: 'Experience photo' | escape }}"></a>
+        {% if xd.image_caption %}
+        <figcaption>{{ xd.image_caption | escape }}</figcaption>
+        {% endif %}
+      </figure>
+      {% endif %}
+      <div class="project-content">
+      {{ xd.content }}
+      </div>
+    </div>
+  </div>
+</dialog>

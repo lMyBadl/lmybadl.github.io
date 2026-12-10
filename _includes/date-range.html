@@ -1,0 +1,20 @@
+{%- comment -%}
+  Display dates for a project or experience (pass item=...).
+  date_range, if set, is shown as written (e.g. "Summer 2026").
+  Otherwise it is built from start / end (YYYY-MM): "Nov 2026 – Present", "Jan 2025 – Jun 2025",
+  or just "Nov 2026" when there is no end.
+{%- endcomment -%}
+{%- assign dr_item = include.item -%}
+{%- if dr_item.date_range -%}
+{{- dr_item.date_range -}}
+{%- elsif dr_item.start -%}
+{%- assign dr_start = dr_item.start | append: "-01" | date: "%b %Y" -%}
+{%- assign dr_end = dr_item.end | downcase -%}
+{%- if dr_end == "present" -%}
+{{- dr_start }} – Present
+{%- elsif dr_item.end and dr_item.end != dr_item.start -%}
+{{- dr_start }} – {{ dr_item.end | append: "-01" | date: "%b %Y" -}}
+{%- else -%}
+{{- dr_start -}}
+{%- endif -%}
+{%- endif -%}
