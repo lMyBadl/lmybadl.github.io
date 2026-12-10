@@ -1,0 +1,95 @@
+---
+order: 1
+title: Case Liquid Propulsion Team
+role: Secretary & Avionics Lead
+summary: Leading the 4-person avionics subteam designing the control and data system for a liquid rocket engine test stand, from requirements and part selection through telemetry prototyping.
+start: 2026-01
+end: present
+highlights:
+  - Leading a 4-person avionics subteam on the control and data system for a liquid rocket engine test stand
+  - Chose the Teensy 4.1 for its 18 analog inputs and prototyped Ethernet telemetry at a 0.558 ms mean round trip
+  - Wrote 21 design requirements and scoped the semester to a 2-month MVP
+tags:
+  - Avionics
+  - Teensy 4.1
+  - Ethernet
+  - Requirements
+  - Power Budgeting
+---
+<p class="project-detail-intro">
+  I lead avionics design for the club's liquid rocket engine test stand. The stand runs on
+  a Teensy 4.1 that reads pressure transducers and load cells, drives servo-actuated
+  valves, and logs to an SD card, and it talks to a base station laptop over a 400 ft
+  Ethernet cable. I'm also the club Secretary, which means keeping membership records and
+  meeting minutes.
+</p>
+<dl class="case-study">
+  <div>
+    <dt>Requirements</dt>
+    <dd>
+      <p>
+        I wrote 21 numbered design requirements across 7 areas, covering communications,
+        data acquisition, safety, valve control, calibration, ignition, and the operator
+        interface, and refined them through team review. They set the limits the design is
+        built against, including a 100 ms latency limit, 60 Hz minimum sampling, and
+        failsafe valve states.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Choosing the controller</dt>
+    <dd>
+      <p>
+        I compared the Teensy 4.1 against two Raspberry Pi options on analog pin count, I2C
+        buses, Ethernet support, and cost. Pin count decided it. The Teensy has 18 analog
+        inputs, and the alternatives have none.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Telemetry prototype</dt>
+    <dd>
+      <p>
+        I built an Ethernet link between the Teensy and a laptop and timed 5,000 round trips
+        with a short script. The mean came out to 0.558 ms, roughly 180× under the 100 ms
+        requirement, and it didn't degrade when the setup was physically shaken.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Power &amp; sensor interface</dt>
+    <dd>
+      <p>
+        I totaled the power draw across 8 component types and found that the 18.2 A peak is
+        about 115× the 157.5 mA typical draw. That gap is why the sensors and servos ended
+        up on separate power rails.
+      </p>
+      <p>
+        For the pressure transducers, I worked out a voltage divider to bring their 0.5–4.5 V
+        output into the 3.3 V ADC range, sized against the ADC's sample window from the
+        i.MX RT1062 datasheet.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Protocol</dt>
+    <dd>
+      <p>
+        Commands go over TCP, because a lost or repeated command is a safety problem.
+        Telemetry streams over UDP, since a newer reading simply replaces a lost one. I'm
+        working on the packet design now.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Program management</dt>
+    <dd>
+      <p>
+        I scoped the semester to an MVP on a 2-month timeline and broke the build into 15+
+        dated tasks with owners across firmware, GUI, and hardware. I also coordinated parts
+        procurement and helped build a test stand rated to 1,000 lbf, twice the engine's
+        500 lbf design thrust.
+      </p>
+    </dd>
+  </div>
+</dl>

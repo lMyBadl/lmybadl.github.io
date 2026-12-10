@@ -1,0 +1,81 @@
+---
+order: 2
+title: SENSE Lab, CWRU
+role: Lab Assistant
+summary: Building Raspberry Pi hardware and software for insect activity and light experiments in a 15-person interdisciplinary lab, including the pLAM monitoring platform and its documentation.
+start: 2026-03
+end: present
+highlights:
+  - Extending pLAM, an open-source Raspberry Pi system for recording insect activity
+  - Wrote Python code for light emulation and auto-ranging light sensing
+  - Built the 16-page pLAM documentation site and led a workshop for 3 labs
+tags:
+  - Raspberry Pi
+  - Python
+  - Linux
+  - Documentation
+  - Sensors
+---
+<p class="project-detail-intro">
+  I work on pLAM (portable locomotion activity monitor), an open-source Raspberry Pi system
+  for recording insect activity that my professor's group originally developed (Sondhi et
+  al., 2022). My work extends it with new code, documentation, and lab hardware.
+</p>
+<dl class="case-study">
+  <div>
+    <dt>Light emulation</dt>
+    <dd>
+      <p>
+        I wrote a Python controller that runs NeoPixel strips through a day and night cycle
+        with gradual twilight ramps. It spreads brightness across the strip, with a random
+        subset of pixels one level higher, which gives 12,750 brightness steps on a
+        50-pixel strip instead of 255.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Light sensing</dt>
+    <dd>
+      <p>
+        I built an auto-ranging driver for a TSL2591 light sensor. It steps through 16 gain
+        and integration settings to avoid saturating, calibrates out the dark offset, and
+        logs the measured light to CSV next to the commanded level.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Monitoring software</dt>
+    <dd>
+      <p>
+        I revamped the pLAM setup GUI in Tkinter, adding input validation, automatic trial
+        numbering, and a check that blocks launching with unsaved or missing configuration
+        files. I've also deployed 10+ monitoring units, configuring them from the Linux
+        command line.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Documentation</dt>
+    <dd>
+      <p>
+        I wrote and built the 16-page
+        <a href="https://yashsondhi.github.io/diel-light-pi/" target="_blank" rel="noopener noreferrer">pLAM documentation site</a>,
+        covering hardware, Raspberry Pi setup, software installation, and remote access,
+        and revised it based on user feedback. I also led a hands-on workshop on the system
+        for 3 labs.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Lab hardware</dt>
+    <dd>
+      <p>
+        I designed the
+        <a href="{{ '/projects.html' | relative_url }}#uv-mosfet-driver">UV light MOSFET driver</a>
+        that's now used in lab experiments. As the lead technical contact, I sourced
+        $3,500+ in lab electronics and equipment, and I specified and built 4 desktop
+        workstations for the lab.
+      </p>
+    </dd>
+  </div>
+</dl>

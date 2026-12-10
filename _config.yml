@@ -1,16 +1,65 @@
-title: Yuan Dong | Portfolio
-description: Portfolio, projects, and professional experience of Yuan Dong.
+# Page titles render as "<page title> | Yuan Dong"; the home page as "Yuan Dong | <tagline>"
+title: Yuan Dong
+tagline: Electrical Engineering
+description: Electrical Engineering student at Case Western Reserve University working on PCB design, mixed-signal circuits, and embedded systems.
+author: Yuan Dong
+lang: en_US
 
 url: https://www.yuanbdong.com
 baseurl: ""
 
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Profile links: change them here only. Pages use site.social.github / site.social.linkedin;
+# jekyll-seo-tag reads name and links (the same URLs via YAML aliases).
+social:
+  name: Yuan Dong
+  github: &github https://github.com/lMyBadl
+  linkedin: &linkedin https://www.linkedin.com/in/yuan-b-dong/
+  links:
+    - *github
+    - *linkedin
+
+# Preview image for shared links (pages only, so project entries without an image stay imageless)
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/images/projects/uv-mosfet-driver/final-board.jpg
+  # Keep images and PDFs out of sitemap.xml
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
+
+# Collections render inside pages (projects.html, experience.html), not as their own pages.
+# Experiences follow your order: numbers; projects sort by start: date
+# (see _includes/sort-projects.html).
 collections:
   experiences:
     output: false
     sort_by: order
   projects:
     output: false
-    sort_by: order
+
+# Default order on the Projects page and for the home page's featured picks:
+# newest, oldest, or relevance (each project's relevance: 1-5, ties go newest first).
+# Visitors can switch it with the Sort control on the Projects page.
+project_sort: newest
+
+# Public resume (a Google Doc with no phone number or email). The Resume page links
+# to its PDF export. Leave it empty to hide the link.
+resume_pdf: https://docs.google.com/document/d/1iGCp4SNv-PbG7UuhbKTwZclbIHQFUFrukncAtmS0_I8/export?format=pdf
+
+# Contact form (web3forms.com). Messages go to the email you signed up with, which
+# never appears on the site. The key is public by design. Leave it empty to hide the form.
+web3forms_key: 9393e9d8-9396-4807-bed5-d48c381ae637
 
 exclude:
-  - deletion/
+  - README.md
+  - CLAUDE.md
+  - LICENSE
+  - assets/images/projects/MOSFET-Driver/

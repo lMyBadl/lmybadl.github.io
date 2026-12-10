@@ -1,28 +1,77 @@
 ---
 layout: portfolio
-title: Overview | Yuan Dong
 ---
+{% include sort-projects.html %}
+{% assign fig_project = site.projects | where: "slug", "uv-mosfet-driver" | first %}
 <section class="hero section" aria-labelledby="overview-title">
-  <p class="eyebrow">Yuan Dong</p>
-  <h1 id="overview-title">Electrical Engineering &amp; Applied Physics</h1>
-  <p class="hero-role">Hardware Design &amp; Embedded Firmware</p>
-  <p class="hero-copy">
-    Focused on custom PCB design, mixed-signal circuits, sensor interfaces,
-    and embedded firmware, from concept through bench validation.
-  </p>
-  <a class="text-link" href="{{ '/projects.html' | relative_url }}">Explore my work <span aria-hidden="true">↓</span></a>
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Electrical Engineering · CWRU</p>
+      <h1 id="overview-title">Yuan Dong</h1>
+      <p class="hero-role">PCB Design · Mixed-Signal Circuits · Embedded Systems</p>
+      <p class="hero-copy">
+        Electrical Engineering student at Case Western Reserve University, with minors in
+        Physics, Mathematics, and Systems &amp; Control. I design boards from requirements and datasheets, then debug them on the bench.
+      </p>
+      <div class="hero-actions">
+        <a class="button-link" href="{{ '/projects.html' | relative_url }}">Explore my work <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="{{ '/resume.html' | relative_url }}">Resume <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    {% if fig_project and fig_project.image %}
+    {% include project-accent.html project=fig_project %}
+    <figure class="hero-figure accent-{{ pn_accent }}">
+      <a href="{{ '/projects.html' | relative_url }}#{{ fig_project.slug }}" data-open-dialog="{{ fig_project.slug }}">
+        <img src="{{ fig_project.image | relative_url }}" width="1600" height="1200" alt="{{ fig_project.image_alt | escape }}" decoding="async" fetchpriority="high">
+      </a>
+      <figcaption><span class="spec-label">Featured build</span> {{ fig_project.title | escape }}, final perfboard build</figcaption>
+    </figure>
+    {% endif %}
+  </div>
 </section>
-<section class="section focus-section" aria-labelledby="focus-title">
-  <p class="eyebrow">Current focus</p>
-  <h2 id="focus-title">Engineering focus</h2>
-  <p class="section-intro">
-    Electrical Engineering and Applied Physics at Case Western Reserve University,
-    with an interest in building reliable hardware and the firmware that brings it to life.
-  </p>
-  <ul class="focus-list" aria-label="Technical focus areas">
-    <li>Custom PCB design</li>
-    <li>Mixed-signal circuits</li>
-    <li>Sensor interfaces</li>
-    <li>Embedded firmware</li>
+
+<section class="section workbench-section" aria-labelledby="workbench-title">
+  <div class="log-heading">
+    <h2 id="workbench-title">On the workbench</h2>
+    <p class="spec-label">Updated Dec 2026</p>
+  </div>
+  <ul class="workbench-list">
+    <li><strong>Routing</strong> <span>the 4-layer CWRUbotix STM32F401 learning board, about halfway done.</span></li>
+    <li><strong>Designing</strong> <span>Rev A of my LED display board, funded by a think[box] Student Project Fund award.</span></li>
+    <li><strong>Defining</strong> <span>the telemetry packet format between the test stand and base station for Case Liquid Propulsion.</span></li>
   </ul>
 </section>
+
+<section class="section featured-section" aria-labelledby="featured-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Selected work</p>
+      <h2 id="featured-title">Featured projects</h2>
+    </div>
+    <a class="text-link" href="{{ '/projects.html' | relative_url }}">All projects <span aria-hidden="true">→</span></a>
+  </div>
+  <ul class="featured-list">
+    {% for project in projects_featured limit: 3 %}
+    {% include project-accent.html project=project %}
+    <li class="featured-item accent-{{ pn_accent }}">
+      <a href="{{ '/projects.html' | relative_url }}#{{ project.slug }}" data-open-dialog="{{ project.slug }}">
+        {% if project.main_topic %}<span class="featured-index spec-label">{{ project.main_topic | escape }}</span>{% endif %}
+        <span class="featured-title">{{ project.title | escape }}</span>
+        <span class="date-range">{% include date-range.html item=project %}</span>
+        {% if project.image %}
+        <img src="{{ project.image | relative_url }}" alt="" loading="lazy" decoding="async">
+        {% endif %}
+        <span class="featured-summary">{{ project.summary | escape }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% comment %} Dialogs for the featured projects (and Fig. 1's project), so they open here without leaving the page {% endcomment %}
+{% assign fig_is_featured = false %}
+{% for project in projects_featured limit: 3 %}
+{% include project-dialog.html project=project %}
+{% if project.slug == fig_project.slug %}{% assign fig_is_featured = true %}{% endif %}
+{% endfor %}
+{% if fig_project and fig_is_featured == false %}{% include project-dialog.html project=fig_project %}{% endif %}

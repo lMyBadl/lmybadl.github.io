@@ -1,23 +1,79 @@
 ---
 layout: portfolio
-title: Contact | Yuan Dong
+title: Contact
+description: Get in touch with Yuan Dong.
 ---
+{% assign contact_has_form = false %}
+{% if site.web3forms_key and site.web3forms_key != "" %}{% assign contact_has_form = true %}{% endif %}
 <section class="section contact-section" aria-labelledby="contact-title">
   <p class="eyebrow">Get in touch</p>
   <h1 id="contact-title">Let’s connect.</h1>
-  <p>For questions, opportunities, or collaborations, connect with me on LinkedIn or GitHub.</p>
-  <div class="contact-links">
-    <div class="contact-method">
-      <a class="button-link" href="https://www.linkedin.com/in/yuan-b-dong/" target="_blank" rel="noopener noreferrer">
-        LinkedIn <span aria-hidden="true">↗</span>
-      </a>
-      <a class="contact-url" href="https://www.linkedin.com/in/yuan-b-dong/">https://www.linkedin.com/in/yuan-b-dong/</a>
-    </div>
-    <div class="contact-method">
-      <a class="button-link" href="https://github.com/lMyBadl" target="_blank" rel="noopener noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
-      </a>
-      <a class="contact-url" href="https://github.com/lMyBadl">https://github.com/lMyBadl</a>
-    </div>
+  <p>For questions, opportunities, or collaborations, {% if contact_has_form %}send me a message below or {% endif %}connect with me on LinkedIn or GitHub.</p>
+  {% comment %} The form is the main column; links and topics sit in a narrower side column. {% endcomment %}
+  <div class="contact-layout{% unless contact_has_form %} contact-layout--links-only{% endunless %}">
+    {% if contact_has_form %}
+    {% comment %}
+      Web3Forms delivers each message to the owner's inbox; the address never appears here.
+      site.js sends it in the background and shows the result in .contact-form-status.
+      Without JavaScript the form still posts, and Web3Forms shows its own result page.
+    {% endcomment %}
+    <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" aria-labelledby="contact-form-title">
+      <div class="contact-form-heading">
+        <h2 id="contact-form-title">Send a message</h2>
+        <p>It goes straight to my inbox, and I'll reply by email.</p>
+      </div>
+      <input type="hidden" name="access_key" value="{{ site.web3forms_key }}">
+      <input type="hidden" name="subject" value="New message from personal portfolio website">
+      <input type="hidden" name="from_name" value="yuanbdong.com contact form">
+      <input class="contact-form-trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="contact-form-row">
+        <label>
+          <span class="spec-label">Name</span>
+          <input type="text" name="name" autocomplete="name" required maxlength="100">
+        </label>
+        <label>
+          <span class="spec-label">Your email</span>
+          <input type="email" name="email" autocomplete="email" required maxlength="200">
+        </label>
+      </div>
+      <label>
+        <span class="spec-label">Message</span>
+        <textarea name="message" rows="7" required maxlength="5000"></textarea>
+      </label>
+      <div class="contact-form-actions">
+        <button class="button-link" type="submit">Send message <span aria-hidden="true">→</span></button>
+        <p class="contact-form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    {% endif %}
+
+    <aside class="contact-side" aria-label="Other ways to connect">
+      <h2 class="spec-label">Elsewhere</h2>
+      <ul class="contact-grid">
+        <li class="contact-cell accent-2">
+          <a href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer">
+            <span class="contact-cell-label">{% include icon-linkedin.html %}<span class="spec-label">LinkedIn</span></span>
+            <span class="contact-url">{{ site.social.linkedin | remove: 'https://' | remove: 'www.' }}</span>
+          </a>
+        </li>
+        <li class="contact-cell accent-1">
+          <a href="{{ site.social.github }}" target="_blank" rel="noopener noreferrer">
+            <span class="contact-cell-label">{% include icon-github.html %}<span class="spec-label">GitHub</span></span>
+            <span class="contact-url">{{ site.social.github | remove: 'https://' | remove: 'www.' }}</span>
+          </a>
+        </li>
+      </ul>
+
+      <h2 class="spec-label">Happy to talk about</h2>
+      <ul class="contact-topics">
+        <li>PCB design</li>
+        <li>Embedded systems</li>
+        <li>Rocketry</li>
+        <li>Robotics outreach</li>
+        <li>Lifting</li>
+        <li>Origami</li>
+        <li>Soccer</li>
+      </ul>
+    </aside>
   </div>
 </section>

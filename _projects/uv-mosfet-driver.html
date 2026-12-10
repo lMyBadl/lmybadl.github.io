@@ -1,0 +1,145 @@
+---
+featured: true
+relevance: 5
+title: UV light MOSFET driver
+summary: A discrete 3.3 V to 12 V gate driver that lets a Raspberry Pi 5 dim 0.5 A UV LED strips for insect experiments in the SENSE Lab. Designed, simulated in LTspice, built, and debugged on the bench.
+start: 2026-11
+end: present
+main_topic: Analog Design
+tags:
+  - MOSFET
+  - Gate Driver
+  - LTspice
+  - Oscilloscope
+  - Raspberry Pi
+image: /assets/images/projects/uv-mosfet-driver/final-board.jpg
+image_alt: Soldered 20 by 80 millimeter perfboard with BJTs, resistors, and an IRFZ44N MOSFET, wired to a reel of glowing UV LED strip.
+image_caption: Final perfboard build driving a 12 V UV LED strip. It is now used in lab experiments.
+photos:
+  - image: /assets/images/projects/uv-mosfet-driver/prototype-iterations.jpg
+    alt: Two breadboard prototypes side by side with the final soldered perfboard driver.
+    caption: Two breadboard iterations, then the soldered perfboard.
+  - image: /assets/images/projects/uv-mosfet-driver/correct-setup.jpg
+    alt: Lab bench with a Hantek oscilloscope, breadboard driver, lit UV LED strips, and a KORAD bench supply reading 12 volts.
+    caption: Bench setup with the oscilloscope's built-in generator driving the input and a 12 V bench supply.
+  - image: /assets/images/projects/uv-mosfet-driver/correct-setup-2.jpg
+    alt: Wider view of the same lab bench setup with the UV strips lit and the scope showing a square wave.
+    caption: Wider view of the bench setup.
+  - image: /assets/images/projects/uv-mosfet-driver/final-board-2.jpg
+    alt: Angled view of the finished perfboard driver next to reels of UV LED strip.
+    caption: The finished board from another angle.
+---
+<p class="project-detail-intro">
+  The lab's UV light strips run on 12 V and aren't addressable, so they can't be dimmed
+  the way the lab's NeoPixel strips are. The lighting is controlled by Raspberry Pi 5s
+  with 3.3 V GPIO, which can't drive an IRFZ44N gate directly, since the MOSFET needs
+  about 10 V on its gate to switch fully. So I designed, simulated, built, and debugged
+  a driver to bridge the two. It's part of the light-emulation side of Yash Sondhi's
+  <a href="https://yashsondhi.github.io/diel-light-pi/" target="_blank" rel="noopener noreferrer">diel-light-pi</a>
+  project in the SENSE Lab.
+</p>
+<dl class="case-study">
+  <div>
+    <dt>Problem &amp; constraints</dt>
+    <dd>
+      <p>
+        The driver has to switch a 12 V, roughly 0.5 A (about 6 W) UV strip of 100 LEDs
+        from a 3.3 V PWM pin. The lights also have to stay off whenever the Pi is off or
+        its pin is low. And the dimming frequency needs to sit far above what fast-flying
+        insects can perceive, which is thought to be up to roughly 250 Hz.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Architecture &amp; design decisions</dt>
+    <dd>
+      {% include figure.html align="right" src="/assets/images/projects/uv-mosfet-driver/breadboard.jpg" alt="Overhead view of the breadboard prototype with small TO-92 transistors, resistors, and an IRFZ44N MOSFET." caption="Breadboard prototype with two level-shift stages, totem-pole output, and IRFZ44N." %}
+      <p>
+        Two inverting NPN stages (C1815) shift the 3.3 V logic up to the 12 V rail. Since
+        there are two inversions, the overall logic stays non-inverting, so a low or
+        floating input leaves the lights off.
+      </p>
+      <p>
+        After that, a totem-pole output (a C1815 on the high side and an A1015 on the low
+        side) actively sources and sinks gate current, which keeps both edges fast. A
+        10 Ω series gate resistor sets the switching speed, and a 10 kΩ pulldown on the
+        gate gives a passive off state behind the active pull-down.
+      </p>
+      <p>
+        I went with discrete BJTs instead of a logic-level MOSFET or a gate driver IC
+        because I had the parts on hand and wanted to learn a fully analog design.
+      </p>
+    </dd>
+  </div>
+  <div>
+    <dt>Simulation</dt>
+    <dd>
+      <p>
+        This was my first time using LTspice. My first model used a resistor-only load,
+        so it couldn't show the drain ringing I later saw on the bench. Once I added
+        series inductance to the load, the simulation reproduced spikes of about 33 V at
+        turn-off, close to the 35 V I measured, which confirmed that the ringing came from
+        load inductance. Next I want to match the ring frequency between the scope and
+        the simulation to pin down the actual inductance.
+      </p>
+      <div class="case-figures">
+        <figure>
+          <a href="{{ '/assets/images/projects/uv-mosfet-driver/full-schematic-LTspice.png' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ '/assets/images/projects/uv-mosfet-driver/full-schematic-LTspice.png' | relative_url }}" loading="lazy" decoding="async" alt="LTspice schematic of the driver. A 3.3 V pulse source feeds two NPN level-shift stages, then an NPN and PNP totem pole that drives the IRFZ44N gate through a 10 ohm resistor, with a 10 kilohm gate pulldown, a 30 microhenry and 100 ohm load, and a 1N5819 diode.">
+          </a>
+          <figcaption>LTspice schematic. Two NPN level-shift stages feed the NPN/PNP totem pole and the IRFZ44N. The load is modeled as 30 µH in series with 100 Ω, with the 1N5819 flyback diode across it.</figcaption>
+        </figure>
+        <figure>
+          <a href="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-reversed-pnp.png' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-reversed-pnp.png' | relative_url }}" loading="lazy" decoding="async" alt="Simulated gate voltage in red and 3.3 volt input in green. After each input falling edge the gate drops slowly from 11 volts, stalls near 4 volts, then decays toward zero over tens of microseconds.">
+          </a>
+          <figcaption>With the PNP reversed, the gate (red) falls slowly after the input (green) goes low and stalls near 4 V.</figcaption>
+        </figure>
+        <figure>
+          <a href="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-fixed.png' | relative_url }}" target="_blank" rel="noopener noreferrer">
+            <img src="{{ '/assets/images/projects/uv-mosfet-driver/ltspice-gate-fixed.png' | relative_url }}" loading="lazy" decoding="async" alt="Simulated gate voltage in red and 3.3 volt input in green. After each input falling edge the gate drops almost instantly from 11 volts to below 1 volt.">
+          </a>
+          <figcaption>With the PNP corrected, the gate drops from 11 V to below 1 V almost as soon as the input goes low.</figcaption>
+        </figure>
+      </div>
+    </dd>
+  </div>
+  <div>
+    <dt>Validation &amp; debugging</dt>
+    <dd>
+      <p>
+        The first build didn't work. Probing it transistor by transistor turned up a
+        failed C1815. The next problem was slow, curved falling edges. It turned out the
+        A1015 PNP had its emitter and collector swapped in my schematic, so it was running
+        in reverse-active mode with low gain. The simulation had the same mistake, and I
+        only caught it once I plotted the gate node instead of the output.
+      </p>
+      <p>
+        The drain also showed spikes near 35 V, against the IRFZ44N's 55 V rating. Placing
+        a 1N5819 Schottky flyback diode within about 1 cm of the MOSFET cut the peaks to
+        about 15 V.
+      </p>
+      <p>
+        I also drove the input from a signal generator at up to 500 kHz to find the
+        driver's limits, far above the PWM frequency it runs at in the lab. Conduction
+        loss is only about 4 mW at 0.5 A, and the MOSFET stays cool.
+      </p>
+      <div class="figure-row">
+        {% include figure.html src="/assets/images/projects/uv-mosfet-driver/large-ringing.jpg" alt="Oscilloscope trace at 5 volts per division showing tall voltage spikes and ringing at each MOSFET turn-off." caption="Drain voltage before the fix. Load inductance produces turn-off spikes near 35 V." %}
+        {% include figure.html src="/assets/images/projects/uv-mosfet-driver/dampened-ringing.jpg" alt="Oscilloscope trace at 5 volts per division showing much smaller turn-off spikes." caption="Drain voltage with a 1N5819 Schottky flyback diode added. The peaks drop to about 15 V." %}
+        {% include figure.html src="/assets/images/projects/uv-mosfet-driver/correct-waveform.jpg" alt="Oscilloscope trace of the MOSFET drain showing a clean square wave at 100 kilohertz with sharp rising and falling edges." caption="Drain voltage with clean switching edges at a 100 kHz test frequency." %}
+      </div>
+    </dd>
+  </div>
+  <div>
+    <dt>Lessons</dt>
+    <dd>
+      <p>
+        A simulation only checks what's drawn, so I learned to probe the node that
+        matters, not just the output. There's still a 15 V peak where an ideal clamp would
+        sit near 12.5 V. That most likely comes from lead inductance in the diode and the
+        MOSFET package, but I haven't separated the two by measurement yet.
+      </p>
+    </dd>
+  </div>
+</dl>

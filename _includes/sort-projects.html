@@ -1,0 +1,24 @@
+{%- comment -%}
+  Sorts site.projects once per page and leaves these lists for the page to use:
+    projects_oldest, projects_newest, projects_relevance
+    projects_sorted    in the default order from _config.yml (project_sort)
+    projects_featured  featured: true first (in that order), then the rest; take the first 3
+  start: is YYYY-MM, so plain text sorting is date order.
+  relevance: is 1-5 (5 first); a project without one counts as 3. Ties go newest first.
+{%- endcomment -%}
+{%- assign projects_oldest = site.projects | sort: "start" -%}
+{%- assign projects_newest = projects_oldest | reverse -%}
+{%- assign sp_r5 = projects_newest | where_exp: "p", "p.relevance == 5" -%}
+{%- assign sp_r4 = projects_newest | where_exp: "p", "p.relevance == 4" -%}
+{%- assign sp_r3 = projects_newest | where_exp: "p", "p.relevance == 3 or p.relevance == nil" -%}
+{%- assign sp_r2 = projects_newest | where_exp: "p", "p.relevance == 2" -%}
+{%- assign sp_r1 = projects_newest | where_exp: "p", "p.relevance == 1" -%}
+{%- assign projects_relevance = sp_r5 | concat: sp_r4 | concat: sp_r3 | concat: sp_r2 | concat: sp_r1 -%}
+{%- case site.project_sort -%}
+  {%- when "oldest" -%}{%- assign projects_sorted = projects_oldest -%}
+  {%- when "relevance" -%}{%- assign projects_sorted = projects_relevance -%}
+  {%- else -%}{%- assign projects_sorted = projects_newest -%}
+{%- endcase -%}
+{%- assign sp_featured = projects_sorted | where: "featured", true -%}
+{%- assign sp_rest = projects_sorted | where_exp: "p", "p.featured != true" -%}
+{%- assign projects_featured = sp_featured | concat: sp_rest -%}

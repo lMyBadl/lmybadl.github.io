@@ -1,8 +1,7 @@
 name: CI
 
+# Pushes to main are already built by pages.yml, so this only checks pull requests.
 on:
-  push:
-    branches: ["main"]
   pull_request:
 
 jobs:

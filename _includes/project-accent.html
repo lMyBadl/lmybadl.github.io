@@ -1,0 +1,13 @@
+{%- comment -%}
+  For project=<doc>, sets:
+    pn_accent  1, 2 or 3: its color (teal, blue, pink)
+    pn_number  its position by start date, oldest = 1 (not shown; breaks ties when sorting)
+  Colors cycle by start date, so a project keeps its color whatever order the page shows,
+  and adding a newer project doesn't change anyone else's.
+{%- endcomment -%}
+{%- unless projects_oldest -%}{%- include sort-projects.html -%}{%- endunless -%}
+{%- assign pn_number = 0 -%}
+{%- for pn_candidate in projects_oldest -%}
+  {%- if pn_candidate.slug == include.project.slug -%}{%- assign pn_number = forloop.index -%}{%- endif -%}
+{%- endfor -%}
+{%- assign pn_accent = pn_number | minus: 1 | modulo: 3 | plus: 1 -%}
